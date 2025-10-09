@@ -1,7 +1,7 @@
 #include "Box.h"
 
 // Box constructor
-Box::Box(string value) : data(value), next(nullptr) {}
+Box::Box(std::string value) : data(value), next(nullptr) {}
 
 // BoxStore constructor
 BoxStore::BoxStore() {
@@ -19,7 +19,7 @@ BoxStore::~BoxStore() {
 }
 
 // Insert a new box at the end of the list
-void BoxStore::insert_Box(string value) {
+void BoxStore::insert_Box(std::string value) {
     Box* newBox = new Box(value);
     if (head == nullptr) {
         head = newBox;
@@ -27,7 +27,7 @@ void BoxStore::insert_Box(string value) {
         Box* temp = head;
         while (temp->next != nullptr) {
             if (temp->data == value) {
-                cout << "Box with value '" << value << "' already exists. Duplicate not added." << endl;
+                std::cout << "Box with value '" << value << "' already exists. Duplicate not added." << std::endl;
                 delete newBox;
                 return;
             }
@@ -39,11 +39,11 @@ void BoxStore::insert_Box(string value) {
 
 // Insert a new box by keyboard input
 void BoxStore::insert_Box_Keyboard() {
-    string value;
-    cout << "Enter the box value: Example 'Box number 1': ";
-    cin.ignore();
-    getline(cin, value);
-    cout << "You entered: " << value << endl;
+    std::string value;
+    std::cout << "Enter the box value: Example 'Box number 1': ";
+    std::cin.ignore();
+    std::getline(std::cin, value);
+    std::cout << "You entered: " << value << std::endl;
     insert_Box(value);
 }
 
@@ -51,14 +51,14 @@ void BoxStore::insert_Box_Keyboard() {
 void BoxStore::display() {
     Box* temp = head;
     while (temp != nullptr) {
-        cout << temp->data << " -> ";
+        std::cout << temp->data << " -> ";
         temp = temp->next;
     }
-    cout << "NULL" << endl;
+    std::cout << "NULL" << std::endl;
 }
 
 // Modify a box's value
-void BoxStore::ModifyBox(string oldValue, string newValue) {
+void BoxStore::ModifyBox(std::string oldValue, std::string newValue) {
     Box* temp = head;
     while (temp != nullptr) {
         if (temp->data == oldValue) {
@@ -70,7 +70,7 @@ void BoxStore::ModifyBox(string oldValue, string newValue) {
 }
 
 // Delete a box by its value
-void BoxStore::deleteBoxByValue(string value) {
+void BoxStore::deleteBoxByValue(std::string value) {
     if (head == nullptr) return;
 
     if (head->data == value) {
