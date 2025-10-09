@@ -1,4 +1,4 @@
-#pragma once BOX_H
+#pragma once
 
 #include <iostream>
 
