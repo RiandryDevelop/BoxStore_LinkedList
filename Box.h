@@ -1,5 +1,4 @@
-#ifndef BOX_H
-#define BOX_H
+#pragma once BOX_H
 
 #include <iostream>
 
@@ -27,5 +26,3 @@ public:
     void ModifyBox(std::string oldValue,std::string newValue);
     void deleteBoxByValue(std::string value);
 };
-
-#endif
